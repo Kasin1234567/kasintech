@@ -26,20 +26,49 @@ const services = [
   {
     icon: (
       <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
       </svg>
     ),
-    title: 'PC Tune-Up',
-    desc: 'Speed up slow computers and fix everyday technical problems.',
+    title: 'Password Help',
+    desc: 'Locked out or forgot a password? We help you regain access safely.',
   },
 ]
 
 const stats = [
-  { value: '500+', label: 'Homes Served' },
   { value: '98%', label: 'Satisfaction Rate' },
   { value: 'Same Day', label: 'Response' },
   { value: '5★', label: 'Average Rating' },
 ]
+
+const reviews = [
+  {
+    name: 'Sally Foss',
+    quote:
+      'Kasin is a great IT tech that I had wonderful service from today. Please call him for any needs and he is reasonable!',
+  },
+  {
+    name: 'Kiernan Hale',
+    quote:
+      'Kasin technology is professional and quick! Had a problem with my computer password and he explained everything easy and simple! Got the job done!',
+  },
+  {
+    name: 'Christine Buell',
+    quote:
+      'Kasin is very knowledgable, patient, kind, and professional. He is eager to help, and willing to answer all of your questions and help you navigate whatever you need. He never makes you feel out of place for not knowing or understanding something. He will take the time to walk you through, and make sure you understand, even repeatedly. He is my "go-to" for anything IT related.',
+  },
+]
+
+function Stars() {
+  return (
+    <div className="flex gap-0.5 mb-5 text-blue-400">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <svg key={i} className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.96a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.96c.3.922-.755 1.688-1.54 1.118l-3.367-2.446a1 1 0 00-1.176 0l-3.367 2.446c-.784.57-1.838-.196-1.539-1.118l1.286-3.96a1 1 0 00-.363-1.118L2.347 9.387c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 00.95-.69l1.286-3.96z" />
+        </svg>
+      ))}
+    </div>
+  )
+}
 
 function HomePage() {
   return (
@@ -86,7 +115,7 @@ function HomePage() {
 
       {/* Stats bar */}
       <section className="border-y border-white/10 bg-white/5 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div className="max-w-5xl mx-auto px-6 py-10 flex flex-wrap justify-center gap-x-16 gap-y-8 text-center">
           {stats.map((s) => (
             <div key={s.label}>
               <div className="text-3xl font-bold text-blue-400 mb-1">{s.value}</div>
@@ -148,6 +177,29 @@ function HomePage() {
                 <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
                 <p className="text-gray-400 leading-relaxed">{item.desc}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews */}
+      <section className="py-32 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">What clients say</h2>
+            <p className="text-gray-400 text-lg max-w-xl mx-auto">Real words from neighbors we've helped.</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 items-start">
+            {reviews.map((r) => (
+              <figure
+                key={r.name}
+                className="rounded-2xl bg-white/5 border border-white/10 p-8 hover:bg-white/8 hover:border-blue-500/40 transition-all duration-300"
+              >
+                <Stars />
+                <blockquote className="text-gray-300 leading-relaxed mb-6">“{r.quote}”</blockquote>
+                <figcaption className="font-semibold text-white">{r.name}</figcaption>
+              </figure>
             ))}
           </div>
         </div>
