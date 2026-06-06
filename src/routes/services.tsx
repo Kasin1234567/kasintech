@@ -14,7 +14,7 @@ const services = [
     title: 'Diagnostics & Support',
     description: 'Not sure what\'s wrong? We figure it out, explain it in plain language, and let you decide what to do next — no pressure.',
     details: [
-      { label: 'Diagnostics / Checkup', price: '$15' },
+      { label: 'Diagnostics / Checkup', price: '$15', note: 'Waived with a Google review' },
       { label: 'General Troubleshooting', price: '$25/hr' },
       { label: 'Remote Support', price: '$25/hr' },
     ],
@@ -47,7 +47,6 @@ const services = [
       { label: 'Windows Tune-Up', price: '$30' },
       { label: 'OS Reinstall (Windows)', price: '$40' },
       { label: 'Driver Updates', price: '$20' },
-      { label: 'Password / Account Help', price: '$25' },
     ],
   },
   {
@@ -68,6 +67,20 @@ const services = [
   {
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H9v1.5H7.5v1.5H6v1.5H3.75a.75.75 0 01-.75-.75v-2.69a.75.75 0 01.22-.53l5.401-5.402c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+      </svg>
+    ),
+    title: 'Password & Account Help',
+    description: 'Locked out, forgot a password, or worried someone got into your account? We help you get back in and lock things down safely.',
+    details: [
+      { label: 'Password Reset / Recovery', price: '$20' },
+      { label: 'Account Recovery & Security', price: '$25' },
+      { label: 'Password Manager Setup', price: '$30' },
+    ],
+  },
+  {
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
       </svg>
     ),
@@ -81,7 +94,7 @@ const services = [
   },
 ]
 
-const homeVisitFee = { label: 'Home Visit Fee', price: '$15', note: 'Waived with service over $40' }
+const homeVisitFee = { label: 'Home Visit Fee', price: '$15', note: 'Waived with a Google review' }
 
 function ServicesPage() {
   return (
@@ -115,7 +128,12 @@ function ServicesPage() {
               <ul className="divide-y divide-white/5 border-y border-white/5">
                 {service.details.map((detail) => (
                   <li key={detail.label} className="flex items-center justify-between py-2.5 text-sm gap-4">
-                    <span className="text-gray-300">{detail.label}</span>
+                    <span className="text-gray-300">
+                      {detail.label}
+                      {'note' in detail && detail.note && (
+                        <span className="block text-xs text-blue-400/80">{detail.note}</span>
+                      )}
+                    </span>
                     <span className="text-blue-400 font-medium tabular-nums whitespace-nowrap">{detail.price}</span>
                   </li>
                 ))}
@@ -143,7 +161,11 @@ function ServicesPage() {
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto mt-10 text-center text-blue-400 text-sm font-medium">
+        <div className="max-w-6xl mx-auto mt-10 text-center text-gray-400 text-sm">
+          Anything not listed is <span className="text-blue-400 font-semibold">$25/hr</span>.
+        </div>
+
+        <div className="max-w-6xl mx-auto mt-6 text-center text-blue-400 text-sm font-medium">
           Thank you for supporting local!
         </div>
       </section>

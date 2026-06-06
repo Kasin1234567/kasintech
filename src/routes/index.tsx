@@ -26,16 +26,15 @@ const services = [
   {
     icon: (
       <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
       </svg>
     ),
-    title: 'PC Tune-Up',
-    desc: 'Speed up slow computers and fix everyday technical problems.',
+    title: 'Password Help',
+    desc: 'Locked out or forgot a password? We help you regain access safely.',
   },
 ]
 
 const stats = [
-  { value: '500+', label: 'Homes Served' },
   { value: '98%', label: 'Satisfaction Rate' },
   { value: 'Same Day', label: 'Response' },
   { value: '5★', label: 'Average Rating' },
@@ -86,7 +85,7 @@ function HomePage() {
 
       {/* Stats bar */}
       <section className="border-y border-white/10 bg-white/5 backdrop-blur-sm">
-        <div className="max-w-5xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div className="max-w-5xl mx-auto px-6 py-10 flex flex-wrap justify-center gap-x-16 gap-y-8 text-center">
           {stats.map((s) => (
             <div key={s.label}>
               <div className="text-3xl font-bold text-blue-400 mb-1">{s.value}</div>
