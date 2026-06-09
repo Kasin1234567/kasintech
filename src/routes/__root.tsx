@@ -1,5 +1,6 @@
 import { HeadContent, Link, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { HiddenInvoiceTool } from '@/components/HiddenInvoiceTool'
 import '../styles.css'
 
 export const Route = createRootRoute({
@@ -27,8 +28,25 @@ function NavLink({ to, children }: { to: string; children: React.ReactNode }) {
   )
 }
 
-function Header() {
+function Header({ openTool }: { openTool: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
+
+  // Secret entry to the internal invoice tool: tap "Get Help" 5 times in
+  // quick succession. Normal single clicks still navigate to /contact.
+  const clickCount = useRef(0)
+  const lastClick = useRef(0)
+  const handleGetHelp = (e: React.MouseEvent) => {
+    const now = Date.now()
+    if (now - lastClick.current > 1500) clickCount.current = 0
+    lastClick.current = now
+    clickCount.current += 1
+    if (clickCount.current >= 5) {
+      e.preventDefault()
+      clickCount.current = 0
+      setMenuOpen(false)
+      openTool()
+    }
+  }
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b border-white/10">
@@ -46,6 +64,7 @@ function Header() {
 
         <Link
           to="/contact"
+          onClick={handleGetHelp}
           className="hidden md:inline-flex items-center px-4 py-1.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-colors duration-200"
         >
           Get Help
@@ -72,7 +91,7 @@ function Header() {
           <Link to="/" onClick={() => setMenuOpen(false)} className="text-gray-300 hover:text-white text-sm font-medium">Home</Link>
           <Link to="/services" onClick={() => setMenuOpen(false)} className="text-gray-300 hover:text-white text-sm font-medium">Services</Link>
           <Link to="/contact" onClick={() => setMenuOpen(false)} className="text-gray-300 hover:text-white text-sm font-medium">Contact</Link>
-          <Link to="/contact" onClick={() => setMenuOpen(false)} className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium">Get Help</Link>
+          <Link to="/contact" onClick={(e) => { handleGetHelp(e); if (!e.defaultPrevented) setMenuOpen(false) }} className="inline-flex items-center justify-center px-4 py-2 rounded-full bg-blue-600 text-white text-sm font-medium">Get Help</Link>
         </div>
       )}
     </header>
@@ -104,17 +123,19 @@ function Footer() {
 }
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const [toolOpen, setToolOpen] = useState(false)
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body className="bg-black text-white min-h-screen">
-        <Header />
+        <Header openTool={() => setToolOpen(true)} />
         <main className="pt-14">
           {children}
         </main>
         <Footer />
+        <HiddenInvoiceTool open={toolOpen} onClose={() => setToolOpen(false)} />
         <Scripts />
       </body>
     </html>
