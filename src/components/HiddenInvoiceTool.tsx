@@ -8,6 +8,8 @@ interface HiddenInvoiceToolProps {
 
 type TabKey = 'checklist' | 'misc' | 'notes' | 'invoice'
 
+type InvoiceStatus = 'pending' | 'paid'
+
 interface Selection {
   checked: boolean
   qty: number
@@ -50,6 +52,7 @@ export function HiddenInvoiceTool({ open, onClose }: HiddenInvoiceToolProps) {
   const [customerName, setCustomerName] = useState('')
   const [invoiceDate, setInvoiceDate] = useState('')
   const [invoiceNumber, setInvoiceNumber] = useState('')
+  const [invoiceStatus, setInvoiceStatus] = useState<InvoiceStatus>('pending')
   const miscIdRef = useRef(1)
 
   // Close on Escape + lock background scroll while open.
@@ -104,6 +107,7 @@ export function HiddenInvoiceTool({ open, onClose }: HiddenInvoiceToolProps) {
     setNotes('')
     setCustomerName('')
     setInvoiceNumber('')
+    setInvoiceStatus('pending')
     setInvoiceDate(new Date().toLocaleDateString())
   }
 
@@ -223,6 +227,8 @@ export function HiddenInvoiceTool({ open, onClose }: HiddenInvoiceToolProps) {
               setInvoiceDate={setInvoiceDate}
               invoiceNumber={invoiceNumber}
               setInvoiceNumber={setInvoiceNumber}
+              invoiceStatus={invoiceStatus}
+              setInvoiceStatus={setInvoiceStatus}
             />
           )}
         </div>
@@ -400,6 +406,8 @@ function InvoiceTab({
   setInvoiceDate,
   invoiceNumber,
   setInvoiceNumber,
+  invoiceStatus,
+  setInvoiceStatus,
 }: {
   checkedLines: { item: PriceItem; sel: Selection; total: number }[]
   miscLines: { id: number; label: string; value: number }[]
@@ -412,6 +420,8 @@ function InvoiceTab({
   setInvoiceDate: (v: string) => void
   invoiceNumber: string
   setInvoiceNumber: (v: string) => void
+  invoiceStatus: InvoiceStatus
+  setInvoiceStatus: (v: InvoiceStatus) => void
 }) {
   const isEmpty = checkedLines.length === 0 && miscLines.length === 0
 
@@ -450,6 +460,28 @@ function InvoiceTab({
         </label>
       </div>
 
+      {/* Payment status */}
+      <div className="flex items-center gap-3 mb-4">
+        <span className="text-xs text-gray-400">Status</span>
+        <div className="inline-flex rounded-full border border-white/10 p-0.5">
+          {(['pending', 'paid'] as InvoiceStatus[]).map((status) => (
+            <button
+              key={status}
+              onClick={() => setInvoiceStatus(status)}
+              className={`px-4 py-1.5 text-xs font-medium rounded-full capitalize transition-colors ${
+                invoiceStatus === status
+                  ? status === 'paid'
+                    ? 'bg-green-600 text-white'
+                    : 'bg-amber-500 text-black'
+                  : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              {status}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <p className="text-gray-500 text-xs mb-3">📸 Screenshot the white card below to send to your customer.</p>
 
       {/* Screenshot-ready invoice card */}
@@ -463,6 +495,15 @@ function InvoiceTab({
             <div className="text-2xl font-bold tracking-widest text-gray-800">INVOICE</div>
             <div className="text-gray-500 text-xs mt-1">{invoiceDate}</div>
             {invoiceNumber && <div className="text-gray-500 text-xs">#{invoiceNumber}</div>}
+            <span
+              className={`inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
+                invoiceStatus === 'paid'
+                  ? 'bg-green-100 text-green-700 border border-green-300'
+                  : 'bg-amber-100 text-amber-700 border border-amber-300'
+              }`}
+            >
+              {invoiceStatus}
+            </span>
           </div>
         </div>
 
