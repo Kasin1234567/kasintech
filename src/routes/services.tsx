@@ -28,6 +28,11 @@ const categoryIcons: Record<string, React.ReactNode> = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
     </svg>
   ),
+  password: (
+    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H9v1.5H7.5v1.5H6v1.5H3.75a.75.75 0 01-.75-.75v-2.69a.75.75 0 01.22-.53l5.401-5.402c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+    </svg>
+  ),
   network: (
     <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
@@ -67,7 +72,10 @@ function ServicesPage() {
               <ul className="divide-y divide-white/5 border-y border-white/5">
                 {service.items.map((detail) => (
                   <li key={detail.label} className="flex items-center justify-between py-2.5 text-sm gap-4">
-                    <span className="text-gray-300">{detail.label}</span>
+                    <span className="text-gray-300">
+                      {detail.label}
+                      {detail.note && <span className="block text-xs text-blue-400/80">{detail.note}</span>}
+                    </span>
                     <span className="text-blue-400 font-medium tabular-nums whitespace-nowrap">{detail.priceDisplay}</span>
                   </li>
                 ))}
@@ -95,7 +103,11 @@ function ServicesPage() {
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto mt-10 text-center text-blue-400 text-sm font-medium">
+        <div className="max-w-6xl mx-auto mt-10 text-center text-gray-400 text-sm">
+          Anything not listed is <span className="text-blue-400 font-semibold">$25/hr</span>.
+        </div>
+
+        <div className="max-w-6xl mx-auto mt-6 text-center text-blue-400 text-sm font-medium">
           Thank you for supporting local!
         </div>
       </section>

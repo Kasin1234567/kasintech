@@ -39,7 +39,14 @@ export const priceCategories: PriceCategory[] = [
     description:
       "Not sure what's wrong? We figure it out, explain it in plain language, and let you decide what to do next — no pressure.",
     items: [
-      { id: 'diagnostics-checkup', label: 'Diagnostics / Checkup', amount: 15, unit: 'flat', priceDisplay: '$15' },
+      {
+        id: 'diagnostics-checkup',
+        label: 'Diagnostics / Checkup',
+        amount: 15,
+        unit: 'flat',
+        priceDisplay: '$15',
+        note: 'Waived with a Google review',
+      },
       { id: 'general-troubleshooting', label: 'General Troubleshooting', amount: 25, unit: 'hour', priceDisplay: '$25/hr' },
       { id: 'remote-support', label: 'Remote Support', amount: 25, unit: 'hour', priceDisplay: '$25/hr' },
     ],
@@ -66,7 +73,6 @@ export const priceCategories: PriceCategory[] = [
       { id: 'windows-tuneup', label: 'Windows Tune-Up', amount: 30, unit: 'flat', priceDisplay: '$30' },
       { id: 'os-reinstall', label: 'OS Reinstall (Windows)', amount: 40, unit: 'flat', priceDisplay: '$40' },
       { id: 'driver-updates', label: 'Driver Updates', amount: 20, unit: 'flat', priceDisplay: '$20' },
-      { id: 'password-help', label: 'Password / Account Help', amount: 25, unit: 'flat', priceDisplay: '$25' },
     ],
   },
   {
@@ -79,6 +85,17 @@ export const priceCategories: PriceCategory[] = [
       { id: 'ssd-install', label: 'SSD Installation', amount: 25, unit: 'flat', parts: true, priceDisplay: '$25 + parts' },
       { id: 'hardware-upgrade', label: 'Hardware Upgrade Help', amount: 20, unit: 'flat', priceDisplay: '$20' },
       { id: 'pc-cleaning', label: 'PC Cleaning (Inside)', amount: 30, unit: 'flat', priceDisplay: '$30' },
+    ],
+  },
+  {
+    key: 'password',
+    title: 'Password & Account Help',
+    description:
+      'Locked out, forgot a password, or worried someone got into your account? We help you get back in and lock things down safely.',
+    items: [
+      { id: 'password-reset', label: 'Password Reset / Recovery', amount: 20, unit: 'flat', priceDisplay: '$20' },
+      { id: 'account-recovery', label: 'Account Recovery & Security', amount: 25, unit: 'flat', priceDisplay: '$25' },
+      { id: 'password-manager-setup', label: 'Password Manager Setup', amount: 30, unit: 'flat', priceDisplay: '$30' },
     ],
   },
   {
@@ -100,7 +117,7 @@ export const homeVisitFee: PriceItem = {
   amount: 15,
   unit: 'flat',
   priceDisplay: '$15',
-  note: 'Waived with service over $40',
+  note: 'Waived with a Google review',
 }
 
 /** Flat list of every billable item, including the home visit fee. */
